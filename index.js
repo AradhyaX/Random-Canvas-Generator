@@ -2,10 +2,6 @@ function randomNumber(min, max) {
   return Math.floor(Math.random() * (max - min + 1) + min);
 }
 
-
-
-
-
 function randomColor() {
   return `rgb(
   ${randomNumber(0, 255)},
@@ -24,8 +20,8 @@ container.addEventListener('click', function (event) {
 
   const rect = container.getBoundingClientRect();
 
-  canvas.style.left = (event.clientX - rect.left - size / 2) + "px";
-  canvas.style.top = (event.clientY - rect.top - size / 2) + "px";
+  canvas.style.left = event.clientX - rect.left - size / 2;
+  canvas.style.top = event.clientY - rect.top - size / 2;
 
   container.appendChild(canvas);
 
